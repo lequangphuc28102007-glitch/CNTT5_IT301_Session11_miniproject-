@@ -27,8 +27,102 @@ def main():
     """Vòng lặp menu: in MENU một lần, sau đó mỗi lượt hỏi "Chọn chức năng (0-10): ",
     làm chức năng tương ứng, in một dòng trống. Thông báo đúng từng chữ như mục 3.2 của tài liệu SRS.
     Không dừng vì lỗi ở bất kỳ thao tác nào."""
-    # HOAN_THIEN
-    pass
+    tram = TramSac()
+    lich = LichSac()
+    print(MENU)
+
+    while True:
+        try:
+            chon = input("Chọn chức năng (0-10): ").strip()
+        except EOFError:
+            break
+
+        if chon == "0":
+            print("Tạm biệt!")
+            break
+        elif chon == "1":
+            bs_text = input("Nhập biển số: ")
+            pin_text = input("Nhập % pin (0-100): ")
+            try:
+                loai, bs = tram.xe_den(bs_text, pin_text)
+                ten_hang = "ưu tiên" if loai == "uu_tien" else "thường"
+                print(f"Đã xếp {bs} vào hàng {ten_hang}.")
+            except ValueError as e:
+                print(f"Lỗi: {e}")
+        elif chon == "2":
+            bs = tram.goi_xe()
+            if bs is None:
+                print("Không có xe nào đang chờ.")
+            else:
+                print(f"Mời xe {bs} vào trụ sạc.")
+        elif chon == "3":
+            bs_text = input("Nhập biển số cần rời hàng: ")
+            try:
+                bs = chuan_hoa_bien_so(bs_text)
+                if tram.roi_hang(bs):
+                    print(f"Đã cho xe {bs} rời hàng chờ.")
+                else:
+                    print(f"Không tìm thấy xe {bs} trong hàng chờ.")
+            except ValueError as e:
+                print(f"Lỗi: {e}")
+        elif chon == "4":
+            uu_tien = tram.hang_uu_tien.to_list()
+            thuong = tram.hang_thuong.to_list()
+            print(f"Ưu tiên ({len(uu_tien)}): {noi(uu_tien)}")
+            print(f"Thường ({len(thuong)}): {noi(thuong)}")
+            print(f"Gần đây: {noi(list(tram.gan_day))}")
+        elif chon == "5":
+            bs_text = input("Nhập biển số đặt lịch: ")
+            try:
+                bs = chuan_hoa_bien_so(bs_text)
+                lich.dat_lich(bs)
+                print(f"Đã đặt lịch cho {bs}.")
+            except ValueError as e:
+                print(f"Lỗi: {e}")
+        elif chon == "6":
+            bs_text = input("Nhập biển số cần huỷ lịch: ")
+            try:
+                bs = chuan_hoa_bien_so(bs_text)
+                if lich.huy_lich(bs):
+                    print(f"Đã huỷ lịch của {bs}.")
+                else:
+                    print(f"Không tìm thấy lịch sạc của {bs}.")
+            except ValueError as e:
+                print(f"Lỗi: {e}")
+        elif chon == "7":
+            bs = lich.hoan_tac()
+            if bs is None:
+                print("Không có thao tác để hoàn tác.")
+            else:
+                print(f"Đã hoàn tác thao tác của {bs}.")
+                print(f"Lịch sạc: {noi(lich.ds_lich)}")
+        elif chon == "8":
+            bs = lich.lam_lai()
+            if bs is None:
+                print("Không có thao tác để làm lại.")
+            else:
+                print(f"Đã làm lại thao tác của {bs}.")
+                print(f"Lịch sạc: {noi(lich.ds_lich)}")
+        elif chon == "9":
+            kwh_text = input("Nhập số kWh: ")
+            try:
+                kwh = int(kwh_text.strip())
+                tien = tien_sac(kwh)
+                print(f"Tiền sạc {kwh} kWh: {dinh_dang_tien(tien)}")
+            except ValueError as e:
+                print(f"Lỗi: {e}")
+        elif chon == "10":
+            cac_n = [10000, 20000, 40000]
+            print("Đang đo hiệu năng...")
+            ket_qua = do_goi_het(cac_n)
+            print(f"{'n':>8} | {'list.pop(0) (ms)':>16} | {'LinkedQueue (ms)':>16} | {'deque (ms)':>12}")
+            print("-" * 60)
+            for n, ms_list, ms_linked, ms_deque in ket_qua:
+                print(f"{n:>8} | {ms_list:>16.1f} | {ms_linked:>16.1f} | {ms_deque:>12.1f}")
+        else:
+            print("Lựa chọn không hợp lệ, vui lòng nhập số từ 0 đến 10.")
+
+        print()
 
 
 if __name__ == "__main__":

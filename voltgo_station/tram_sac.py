@@ -30,23 +30,50 @@ class TramSac:
         (sai báo ValueError("Pin phải là số nguyên từ 0 đến 100")). Xe đã có trong một trong hai hàng
         báo ValueError("Xe đã có trong hàng chờ"). Pin < NGUONG_UU_TIEN vào hàng ưu tiên.
         Trả về ("uu_tien" hoặc "thuong", biển số đã chuẩn hoá)."""
-        # HOAN_THIEN
-        pass
+        bs = chuan_hoa_bien_so(bien_so_text)
+        try:
+            pin = int(str(pin_text).strip())
+        except (ValueError, TypeError):
+            raise ValueError("Pin phải là số nguyên từ 0 đến 100")
+        if pin < 0 or pin > 100:
+            raise ValueError("Pin phải là số nguyên từ 0 đến 100")
+
+        if bs in self.hang_uu_tien.to_list() or bs in self.hang_thuong.to_list():
+            raise ValueError("Xe đã có trong hàng chờ")
+
+        if pin < NGUONG_UU_TIEN:
+            self.hang_uu_tien.enqueue(bs)
+            return ("uu_tien", bs)
+        else:
+            self.hang_thuong.enqueue(bs)
+            return ("thuong", bs)
 
     def goi_xe(self):
         """Gọi xe tiếp theo vào trụ sạc, trả về biển số; hai hàng đều rỗng trả None.
         Hàng ưu tiên trước, trừ khi đã gọi TOI_DA_UU_TIEN_LIEN_TIEP xe ưu tiên liên tiếp và hàng thường có xe.
         Gọi một xe thường thì đếm liên tiếp về 0. Xe được gọi thêm vào gan_day."""
-        # HOAN_THIEN
-        pass
+        if self.hang_uu_tien.is_empty() and self.hang_thuong.is_empty():
+            return None
+
+        if (not self.hang_uu_tien.is_empty()
+                and (self._lien_tiep < TOI_DA_UU_TIEN_LIEN_TIEP or self.hang_thuong.is_empty())):
+            bs = self.hang_uu_tien.dequeue()
+            self._lien_tiep += 1
+        else:
+            bs = self.hang_thuong.dequeue()
+            self._lien_tiep = 0
+
+        self.gan_day.append(bs)
+        return bs
 
     def roi_hang(self, bien_so_text):
         """Xe rời hàng chờ (tìm ở hàng ưu tiên trước, rồi hàng thường). Trả True/False.
         Biển số sai định dạng báo ValueError("Biển số không hợp lệ")."""
-        # HOAN_THIEN
-        pass
+        bs = chuan_hoa_bien_so(bien_so_text)
+        if self.hang_uu_tien.roi_hang(bs):
+            return True
+        return self.hang_thuong.roi_hang(bs)
 
     def so_xe_cho(self):
         """Trả về (số xe hàng ưu tiên, số xe hàng thường)."""
-        # HOAN_THIEN
-        pass
+        return (self.hang_uu_tien.size(), self.hang_thuong.size())

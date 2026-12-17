@@ -33,5 +33,4 @@ def ai_dem_luot(ds_bien_so):
 
 def bo_phien_xong(ds_phien):
     """Bản sửa của ai_bo_phien_xong: đúng yêu cầu, O(n), không sửa ds_phien."""
-    # HOAN_THIEN
-    pass
+    return [phien for phien in ds_phien if phien["trang_thai"] != "xong"]

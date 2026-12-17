@@ -41,32 +41,27 @@ class LinkedQueue:
         """Thêm value vào cuối hàng, O(1)."""
         node = Node(value)
         if self.is_empty():
-            self.tail = node
             self.head = node
+            self.tail = node
         else:
             self.tail.next = node
             self.tail = node
-
         self._size += 1
-        # HOAN_THIEN
 
     def dequeue(self):
         """Lấy và trả về giá trị ở đầu hàng, O(1). Rỗng báo IndexError("hàng đợi rỗng")."""
         if self.is_empty():
-            raise IndexError("hang doi rong")
+            raise IndexError("hàng đợi rỗng")
         value = self.head.value
+        self.head = self.head.next
         self._size -= 1
-        if self.head == None:
+        if self.head is None:
             self.tail = None
-
         return value
-        # HOAN_THIEN
-        
 
     def size(self):
         """Số phần tử, O(1)."""
         return self._size
-        # HOAN_THIEN
 
     def roi_hang(self, value):
         """Bỏ node đầu tiên có giá trị value, trả True; không có thì trả False, hàng giữ nguyên."""
@@ -74,19 +69,17 @@ class LinkedQueue:
         cur = self.head
         while cur is not None:
             if cur.value == value:
-                if prev == None:
+                if prev is None:
                     self.head = cur.next
                 else:
                     prev.next = cur.next
                 if cur is self.tail:
                     self.tail = prev
-                    self._size -= 1
+                self._size -= 1
                 return True
             prev = cur
             cur = cur.next
         return False
-        # HOAN_THIEN
-
 
 
 class LinkedStack:
@@ -104,18 +97,15 @@ class LinkedStack:
         """Đặt value lên đỉnh, O(1)."""
         self.head = Node(value, self.head)
         self._size += 1
-        # HOAN_THIEN
 
     def pop(self):
         """Lấy và trả về giá trị ở đỉnh, O(1). Rỗng báo IndexError("ngăn xếp rỗng")."""
         if self.is_empty():
-            raise IndexError("ngan xep rong")
+            raise IndexError("ngăn xếp rỗng")
         value = self.head.value
         self.head = self.head.next
         self._size -= 1
         return value
-        # HOAN_THIEN
-
 
     def peek(self):
         if self.is_empty():

@@ -8,8 +8,14 @@ def tien_sac(kwh, bang_gia=BANG_GIA):
     """Tiền sạc kwh (số nguyên >= 0) theo bảng giá bậc thang, tính bằng đệ quy trên bang_gia.
     Không dùng for, while, comprehension, sum(), map(), reduce().
     Ví dụ: tien_sac(35) = 10*3500 + 20*4000 + 5*4500 = 137500; tien_sac(0) = 0."""
-    # HOAN_THIEN
-    pass
+    if not isinstance(kwh, int) or isinstance(kwh, bool) or kwh < 0:
+        raise ValueError("Số kWh phải là số nguyên không âm")
+    if kwh == 0 or not bang_gia:
+        return 0
+    muc_bac, don_gia = bang_gia[0]
+    if muc_bac is None or kwh <= muc_bac:
+        return kwh * don_gia
+    return muc_bac * don_gia + tien_sac(kwh - muc_bac, bang_gia[1:])
 
 
 def dinh_dang_tien(so_tien):
